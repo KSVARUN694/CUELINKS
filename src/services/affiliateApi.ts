@@ -20,12 +20,13 @@ export interface Product {
   name: string;
   description: string;
   price: number;
+  currency: string;
   image_url: string;
+  product_url: string;
   brand: string;
   category: string;
-  affiliate_url?: string;
-  rating?: number;
-  reviews_count?: number;
+  commission_rate: number;
+  availability: boolean;
 }
 
 export interface AffiliateLink {
@@ -49,49 +50,6 @@ export interface EarningsData {
     conversions: number;
   }>;
 }
-
-export interface ClickAnalytics {
-  daily_clicks: number[];
-  total_clicks: number;
-  average_daily_clicks: number;
-}
-
-// Demo data for development
-const getDemoProducts = (): Product[] => [
-  {
-    id: '1',
-    name: 'Solar Water Pump System',
-    description: 'Efficient solar-powered water pump for rural irrigation',
-    price: 299.99,
-    image_url: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400',
-    brand: 'SolarTech',
-    category: 'irrigation',
-    rating: 4.5,
-    reviews_count: 128,
-  },
-  {
-    id: '2',
-    name: 'Smart Irrigation Controller',
-    description: 'WiFi-enabled irrigation system with weather monitoring',
-    price: 199.99,
-    image_url: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400',
-    brand: 'AgroSmart',
-    category: 'irrigation',
-    rating: 4.3,
-    reviews_count: 89,
-  },
-  {
-    id: '3',
-    name: 'Rural WiFi Router',
-    description: 'Long-range WiFi router designed for rural connectivity',
-    price: 149.99,
-    image_url: 'https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=400',
-    brand: 'ConnectRural',
-    category: 'connectivity',
-    rating: 4.7,
-    reviews_count: 203,
-  },
-];
 
 // API calls with fallback demo data for development
 export const searchProducts = async (query: string, brand?: string, category?: string): Promise<Product[]> => {
@@ -167,7 +125,7 @@ export const getEarningsData = async (userId: string): Promise<EarningsData> => 
   }
 };
 
-export const getClickAnalytics = async (userId: string): Promise<ClickAnalytics> => {
+export const getClickAnalytics = async (userId: string): Promise<{ daily_clicks: number[]; total_clicks: number; average_daily_clicks: number; }> => {
   try {
     const response = await api.get(`/analytics/clicks/${userId}`);
     return response.data;
@@ -200,3 +158,85 @@ export const getProductById = async (id: string): Promise<Product | null> => {
     return null;
   }
 };
+
+// Demo data for development and testing
+const getDemoProducts = (): Product[] => [
+  {
+    id: 'solar-pump-001',
+    name: 'Solar Water Pump System',
+    description: 'Efficient solar-powered water pump for rural irrigation and domestic use',
+    price: 25000,
+    currency: 'INR',
+    image_url: 'https://images.pexels.com/photos/9800029/pexels-photo-9800029.jpeg?auto=compress&cs=tinysrgb&w=400',
+    product_url: 'https://ruraltechstore.com/solar-pump-001',
+    brand: 'rural-tech',
+    category: 'Agriculture',
+    commission_rate: 12,
+    availability: true,
+  },
+  {
+    id: 'smart-irrigation-002',
+    name: 'Smart Irrigation Controller',
+    description: 'IoT-enabled irrigation system with mobile app control and weather integration',
+    price: 15000,
+    currency: 'INR',
+    image_url: 'https://images.pexels.com/photos/4503273/pexels-photo-4503273.jpeg?auto=compress&cs=tinysrgb&w=400',
+    product_url: 'https://ruraltechstore.com/smart-irrigation-002',
+    brand: 'agritech',
+    category: 'Agriculture',
+    commission_rate: 10,
+    availability: true,
+  },
+  {
+    id: 'rural-wifi-003',
+    name: 'Rural WiFi Router',
+    description: 'Long-range WiFi router designed for rural connectivity with solar power option',
+    price: 8000,
+    currency: 'INR',
+    image_url: 'https://images.pexels.com/photos/4219654/pexels-photo-4219654.jpeg?auto=compress&cs=tinysrgb&w=400',
+    product_url: 'https://ruraltechstore.com/rural-wifi-003',
+    brand: 'connect-rural',
+    category: 'Connectivity',
+    commission_rate: 8,
+    availability: true,
+  },
+  {
+    id: 'water-purifier-004',
+    name: 'Solar Water Purifier',
+    description: 'Solar-powered water purification system for clean drinking water in rural areas',
+    price: 12000,
+    currency: 'INR',
+    image_url: 'https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=400',
+    product_url: 'https://ruraltechstore.com/water-purifier-004',
+    brand: 'pure-water',
+    category: 'Health',
+    commission_rate: 15,
+    availability: true,
+  },
+  {
+    id: 'led-lighting-005',
+    name: 'Solar LED Street Light',
+    description: 'High-efficiency solar LED street lighting system for rural roads and pathways',
+    price: 18000,
+    currency: 'INR',
+    image_url: 'https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg?auto=compress&cs=tinysrgb&w=400',
+    product_url: 'https://ruraltechstore.com/led-lighting-005',
+    brand: 'rural-tech',
+    category: 'Infrastructure',
+    commission_rate: 10,
+    availability: true,
+  },
+  {
+    id: 'weather-station-006',
+    name: 'Agricultural Weather Station',
+    description: 'Smart weather monitoring system for precision agriculture and crop planning',
+    price: 22000,
+    currency: 'INR',
+    image_url: 'https://images.pexels.com/photos/1118873/pexels-photo-1118873.jpeg?auto=compress&cs=tinysrgb&w=400',
+    product_url: 'https://ruraltechstore.com/weather-station-006',
+    brand: 'agritech',
+    category: 'Agriculture',
+    commission_rate: 12,
+    availability: true,
+  },
+];
